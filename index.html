@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composites - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            /* Base font size set to 14pt */
+            font-size: 14pt;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-action {
+            background-color: #334155;
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            font-size: 11pt;
+        }
+
+        .btn-action:hover {
+            background-color: #0f172a;
+            transform: translateY(-2px);
+        }
+
+        .marker {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        .tick { color: #10b981; }
+        .cross { color: #ef4444; }
+
+        .input-text {
+            border-bottom: 2px solid #cbd5e0;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-weight: 600;
+            color: #334155;
+            padding: 4px 5px;
+            font-size: 12pt;
+        }
+
+        .feedback-note {
+            display: none;
+            font-size: 11pt;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            border-left: 4px solid #334155;
+        }
+
+        h1 { font-size: 3rem !important; }
+        h2 { font-size: 1.8rem !important; color: #0f172a; }
+        h4 { font-size: 1.2rem !important; font-weight: 700; }
+
+        /* Animation for concrete stress */
+        @keyframes bend {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(5px) scaleY(0.9); }
+        }
+        .animate-stress { animation: bend 2s infinite ease-in-out; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="font-extrabold text-slate-900 mb-2 tracking-tighter uppercase">Composites</h1>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-bold uppercase tracking-widest text-slate-500">
+                <span>Reinforced Concrete</span> • <span>Carbon Fibre</span> • <span>Layered</span> • <span>Particulate</span>
+            </div>
+        </header>
+
+        <!-- Section 1: Introduction -->
+        <section class="card border-l-8 border-slate-800 bg-slate-50">
+            <h2 class="font-bold mb-4 underline decoration-slate-200 underline-offset-8">1. What is a Composite?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p>A composite material is made by <b>combining two or more materials</b>. The materials are chosen because their combination gives the best possible use, often achieving a balance of <b>strength and flexibility</b>.</p>
+                    <p class="text-sm font-bold uppercase text-slate-500">Three Main Types:</p>
+                    <div class="flex justify-around gap-2 text-center">
+                        <div class="flex flex-col items-center">
+                            <svg viewBox="0 0 60 60" width="60" height="60">
+                                <rect width="60" height="60" fill="#cbd5e0" rx="4"/>
+                                <circle cx="15" cy="15" r="5" fill="#475569"/><circle cx="45" cy="20" r="4" fill="#475569"/>
+                                <circle cx="30" cy="40" r="6" fill="#475569"/><circle cx="50" cy="50" r="3" fill="#475569"/>
+                            </svg>
+                            <span class="text-[10px] mt-1 font-bold">Particulate</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <svg viewBox="0 0 60 60" width="60" height="60">
+                                <rect y="0" width="60" height="20" fill="#475569"/>
+                                <rect y="20" width="60" height="20" fill="#94a3b8"/>
+                                <rect y="40" width="60" height="20" fill="#475569"/>
+                            </svg>
+                            <span class="text-[10px] mt-1 font-bold">Layered</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <svg viewBox="0 0 60 60" width="60" height="60">
+                                <rect width="60" height="60" fill="#cbd5e0" rx="4"/>
+                                <path d="M0 10 H60 M0 30 H60 M0 50 H60" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                            <span class="text-[10px] mt-1 font-bold">Fibre Reinforced</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="font-bold mb-3 text-sm">Task: The Composite Raincoat</p>
+                    <p class="text-sm italic mb-4">A company makes raincoats using layers of <b>latex</b> and <b>fabric</b>.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-xs font-bold">1. Is this particulate, layered, or fibre reinforced?</p>
+                            <select id="q-rain-type" class="w-full p-2 border rounded text-xs">
+                                <option value="">Select...</option>
+                                <option value="layered">Layered</option>
+                                <option value="part">Particulate</option>
+                                <option value="fibre">Fibre Reinforced</option>
+                            </select>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold">2. Why use Latex and Fabric together?</p>
+                            <input type="text" id="q-rain-why" class="input-text text-sm" placeholder="Your answer...">
+                        </div>
+                        <button onclick="checkRaincoat()" class="btn-action w-full py-1 text-xs">Check Raincoat Task</button>
+                        <div id="fb-rain" class="feedback-note">Latex is <b>waterproof</b>, and fabric is used on the inside for <b>comfort</b>.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Reinforced Concrete -->
+        <section class="card border-t-8 border-blue-500">
+            <h2 class="font-bold mb-4 underline decoration-blue-200 underline-offset-8">2. Reinforced Concrete</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="bg-slate-100 p-8 rounded-3xl flex flex-col items-center relative overflow-hidden">
+                    <h4 class="text-blue-900 mb-6 uppercase text-xs tracking-tighter">Compression vs Tension</h4>
+                    <svg viewBox="0 0 200 100" class="w-full h-32">
+                        <!-- Concrete Beam -->
+                        <rect x="20" y="40" width="160" height="30" fill="#94a3b8" />
+                        <!-- Steel Reinforcement -->
+                        <line id="steel-rods" x1="30" y1="55" x2="170" y2="55" stroke="#1e293b" stroke-width="4" stroke-dasharray="10 5" opacity="0"/>
+                        <text x="100" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">CONCRETE BEAM</text>
+                        <!-- Forces -->
+                        <path id="force-down" d="M100 5 V35" stroke="#ef4444" stroke-width="3" marker-end="url(#arrow)"/>
+                    </svg>
+                    <div class="flex gap-4 mt-4">
+                        <button onclick="toggleSteel(true)" class="bg-blue-600 text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase">Add Steel Rods</button>
+                        <button onclick="toggleSteel(false)" class="bg-slate-400 text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase">Remove Steel</button>
+                    </div>
+                    <p id="concrete-status" class="mt-4 text-[11px] font-bold text-center text-slate-600 italic">Normal concrete breaks easily when stretched.</p>
+                </div>
+                <div class="space-y-4">
+                    <p>Concrete is strong when squashed (<b>compression</b>) but weak when stretched (<b>tension</b>). By embedding metal bars, we increase its <b>tensile strength</b>.</p>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <p class="font-bold text-sm mb-2">Check: What property does steel add?</p>
+                        <input type="text" id="q-concrete" class="input-text" placeholder="Your answer...">
+                        <button onclick="checkAnswer('q-concrete', ['tensile', 'stretch', 'stronger'])" class="btn-action mt-2 py-1 px-4 text-xs">Submit</button>
+                        <span id="mark-q-concrete" class="marker"></span>
+                        <div id="fb-q-concrete" class="feedback-note">Steel adds <b>high tensile strength</b>, allowing the concrete to put up with strong stretching forces.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: High-Tech Composites -->
+        <section class="card border-t-8 border-teal-500">
+            <h2 class="font-bold mb-6 underline decoration-teal-200 underline-offset-8">3. Advanced Engineering Materials</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- CFRP -->
+                <div class="p-6 bg-slate-900 text-white rounded-2xl border border-slate-700">
+                    <h4 class="text-teal-400 mb-2">Carbon-Fibre (CFRP)</h4>
+                    <p class="text-xs mb-4">Carbon fibres in plastic resin. Extremely strong, stiff, and low density.</p>
+                    <p class="text-[10px] font-bold text-teal-200 uppercase">Uses: Racing bikes, Motorcycles.</p>
+                </div>
+                <!-- GLARE -->
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="text-slate-800 mb-2">GLARE</h4>
+                    <p class="text-xs mb-4">Glass-fibre reinforced aluminium. Light and resistant to fatigue (cracking over time).</p>
+                    <p class="text-[10px] font-bold text-slate-500 uppercase">Uses: Aeroplane parts.</p>
+                </div>
+                <!-- Kevlar -->
+                <div class="p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                    <h4 class="text-amber-800 mb-2">Kevlar</h4>
+                    <p class="text-xs mb-4">A strong, synthetic fibre with very low density.</p>
+                    <p class="text-[10px] font-bold text-amber-600 uppercase">Uses: Bulletproof vests.</p>
+                </div>
+            </div>
+
+            <div class="mt-10 bg-teal-50 p-6 rounded-3xl border border-teal-100">
+                <h4 class="text-center mb-6 uppercase text-teal-900 tracking-widest">Composite Logic Challenge</h4>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-white rounded-xl border">
+                        <span class="text-sm">Carbon-fibre reinforced plastics are...</span>
+                        <select id="c-q1" class="text-xs p-1 border rounded"><option value="">?</option><option value="cheap">Cheap</option><option value="exp">Expensive</option></select>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-white rounded-xl border">
+                        <span class="text-sm">Glass-fibre reinforced aluminium is used in...</span>
+                        <select id="c-q2" class="text-xs p-1 border rounded"><option value="">?</option><option value="air">Aeroplanes</option><option value="bike">Bicycles</option></select>
+                    </div>
+                    <button onclick="checkLogic()" class="btn-action w-full mt-2 !bg-teal-700 uppercase">Verify Logic</button>
+                    <div id="logic-fb" class="text-center font-bold text-xs mt-3 h-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Investigation (Automation & Graphing) -->
+        <section class="card border-t-8 border-orange-500 bg-orange-50/30">
+            <h2 class="font-bold mb-4 underline decoration-orange-200 underline-offset-8">4. Investigation: Deflection of Foam</h2>
+            <p class="text-sm mb-6">A student investigates how reinforcement affects the stiffness of foam. Test the blocks below to collect data and draw the graph automatically.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Lab Area -->
+                <div class="bg-white p-6 rounded-3xl border-2 border-orange-200 shadow-inner flex flex-col items-center">
+                    <h4 class="font-bold text-orange-900 uppercase mb-4">Compression Test Station</h4>
+                    <div class="relative w-full h-48 bg-slate-50 rounded-xl mb-6 flex items-center justify-center overflow-hidden border border-slate-200">
+                        <div id="block-visual" class="w-48 h-10 bg-orange-200 rounded-sm border border-orange-300 flex items-center justify-center transition-all duration-500">
+                             <div id="layer-top" class="absolute top-0 left-0 right-0 h-1 bg-slate-800 opacity-0"></div>
+                             <span id="label-visual" class="text-[9px] font-bold text-orange-800">PLAIN FOAM</span>
+                             <div id="layer-bottom" class="absolute bottom-0 left-0 right-0 h-1 bg-slate-800 opacity-0"></div>
+                        </div>
+                        <div class="absolute top-2 text-[10px] font-bold uppercase text-red-500 flex flex-col items-center">
+                            <span>Force Applied</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 0 V15 M5 10 L10 15 L15 10" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 gap-2 w-full">
+                        <button onclick="testFoam('plain')" class="btn-action !bg-orange-600 text-xs py-2 uppercase">Test Plain Foam</button>
+                        <button onclick="testFoam('one')" class="btn-action !bg-slate-700 text-xs py-2 uppercase">Test 1-Side Reinforced</button>
+                        <button onclick="testFoam('two')" class="btn-action !bg-slate-900 text-xs py-2 uppercase">Test 2-Side Reinforced</button>
+                    </div>
+                </div>
+
+                <!-- Results & Graph -->
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                        <h4 class="text-xs font-bold uppercase mb-2">Automated Results Table</h4>
+                        <table class="w-full text-xs border-collapse text-center">
+                            <tr class="bg-slate-800 text-white font-bold">
+                                <th class="p-2 border">Type of Block</th>
+                                <th class="p-2 border">Deflection (mm)</th>
+                            </tr>
+                            <tr><td class="p-2 border">Plain Foam</td><td id="res-plain" class="p-2 border font-bold">-</td></tr>
+                            <tr><td class="p-2 border">1-Side Reinforced</td><td id="res-one" class="p-2 border font-bold">-</td></tr>
+                            <tr><td class="p-2 border">2-Side Reinforced</td><td id="res-two" class="p-2 border font-bold">-</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                        <h4 class="text-xs font-bold uppercase mb-2">Investigation Graph</h4>
+                        <div class="relative w-full h-32 border-l-2 border-b-2 border-slate-400 mt-4 ml-6">
+                            <svg id="foam-graph" viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                                <path id="foam-path" d="" fill="none" stroke="#ea580c" stroke-width="3" />
+                            </svg>
+                            <div class="absolute -bottom-6 left-0 right-0 flex justify-between text-[8px] font-bold">
+                                <span>Plain</span><span>1-Side</span><span>2-Side</span>
+                            </div>
+                            <div class="absolute -left-10 top-0 bottom-0 flex flex-col justify-between text-[8px] font-bold">
+                                <span>High Deflection</span><span>None</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investigation Questions (From Slide 8) -->
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-orange-100/50 p-6 rounded-xl border border-orange-200">
+                    <h4 class="font-bold mb-4 uppercase text-orange-900">Analysis Task</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-bold text-sm">1. What are the differences in terms of stiffness between the three blocks?</p>
+                            <input type="text" id="inv-q-stiff" class="input-text !border-orange-300" placeholder="Type comparison...">
+                            <button onclick="checkAnswer('inv-q-stiff', ['two', 'stiffer', 'less', 'deflection'])" class="btn-action mt-2 py-1 px-4 text-[10px]">Check</button>
+                            <span id="mark-inv-q-stiff" class="marker"></span>
+                            <div id="fb-inv-q-stiff" class="feedback-note">The block with <b>2-side reinforcement</b> has the least deflection and is therefore the <b>stiffest</b>.</div>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">2. Why do you think the 2-side reinforcement foam is stronger and stiffer?</p>
+                            <input type="text" id="inv-q-why" class="input-text !border-orange-300" placeholder="Type reason...">
+                            <button onclick="checkAnswer('inv-q-why', ['layers', 'outside', 'tension', 'compression', 'support'])" class="btn-action mt-2 py-1 px-4 text-[10px]">Check</button>
+                            <span id="mark-inv-q-why" class="marker"></span>
+                            <div id="fb-inv-q-why" class="feedback-note">Because adding layers on both sides provides <b>support</b> against both compression and tension, making it a true <b>sandwich composite</b>.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-orange-100/50 p-6 rounded-xl border border-orange-200 flex flex-col justify-center">
+                    <p class="text-sm font-bold text-orange-900 mb-2 italic">Conclusion Summary:</p>
+                    <p class="text-sm italic">"The composite block with 2-side reinforcement is <b>stronger and stiffer</b> than the 1-side and plain foam blocks. This demonstrates how combining materials improves functional performance."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Design Task -->
+        <section class="card bg-slate-900 text-white">
+            <h2 class="text-teal-400 font-bold mb-6 text-center uppercase tracking-widest">5. Design Your Own Composite</h2>
+            <div class="max-w-3xl mx-auto space-y-6">
+                <p class="text-sm italic text-center">"Choose a field (Sports, Defence, or Transport) and design a new composite material."</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold uppercase text-slate-400">Field of use:</label>
+                        <select id="d-field" class="w-full bg-slate-800 p-2 rounded border border-slate-700 text-sm">
+                            <option>Sports (e.g. Tennis racket)</option>
+                            <option>Defence (e.g. Body armour)</option>
+                            <option>Transportation (e.g. Fast trains)</option>
+                        </select>
+                        <label class="block text-xs font-bold uppercase text-slate-400">Main materials:</label>
+                        <input type="text" id="d-mat" class="w-full bg-slate-800 p-2 rounded border border-slate-700 text-sm" placeholder="e.g. Iron and Cotton">
+                    </div>
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold uppercase text-slate-400">Describe the benefits:</label>
+                        <textarea id="d-desc" class="w-full bg-slate-800 p-2 rounded border border-slate-700 text-sm h-28" placeholder="How does this combination help?"></textarea>
+                    </div>
+                </div>
+                <button onclick="submitDesign()" class="btn-action w-full bg-teal-600 hover:bg-teal-50 uppercase">Save Design & Get Feedback</button>
+                <div id="design-fb" class="hidden p-4 bg-white/5 rounded-xl border border-white/10 text-xs text-teal-200">
+                    <b>Mentor Feedback:</b> Excellent selection. Remember that while adding heavy materials like iron increases strength, it might reduce the usefulness in transport due to weight. Think about <b>strength-to-weight ratio</b>!
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Plenary -->
+        <section class="card bg-slate-950 text-white text-center">
+            <h2 class="text-3xl font-extrabold mb-10 text-slate-300 uppercase tracking-tighter">Final Knowledge Check</h2>
+            <div class="max-w-4xl mx-auto space-y-4 text-left text-base">
+                <div class="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/10">
+                    <span>1. A composite combines at least two materials.</span>
+                    <select id="p1" class="bg-slate-800 text-white rounded px-3 py-1 outline-none border border-slate-700 text-sm"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/10">
+                    <span>2. Chipboards are fibre-reinforced composites.</span>
+                    <select id="p2" class="bg-slate-800 text-white rounded px-3 py-1 outline-none border border-slate-700 text-sm"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/10">
+                    <span>3. Reinforced concrete is strong under tension (stretching).</span>
+                    <select id="p3" class="bg-slate-800 text-white rounded px-3 py-1 outline-none border border-slate-700 text-sm"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/10">
+                    <span>4. Carbon fibre reinforced plastics are cheap.</span>
+                    <select id="p4" class="bg-slate-800 text-white rounded px-3 py-1 outline-none border border-slate-700 text-sm"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/10">
+                    <span>5. Kevlar is used in bulletproof vests.</span>
+                    <select id="p5" class="bg-slate-800 text-white rounded px-3 py-1 outline-none border border-slate-700 text-sm"><option value="">?</option><option value="t">True</option><option value="f">False</option></select>
+                </div>
+            </div>
+            <button onclick="checkPlenary()" class="btn-action bg-white !text-slate-950 mt-8 px-12 py-4 text-xl font-extrabold uppercase tracking-widest">Submit Plenary</button>
+            <div id="plenary-result" class="mt-6 text-2xl font-bold text-slate-300 h-10"></div>
+        </section>
+
+    </div>
+
+    <footer class="py-12 text-center text-slate-400 text-xs uppercase tracking-widest border-t border-slate-200 mt-10">
+        <p>© 2026 Science Mastery Series • Composite Module</p>
+    </footer>
+
+    <!-- SVG Definitions -->
+    <svg style="display: none;">
+        <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#ef4444" />
+            </marker>
+        </defs>
+    </svg>
+
+    <script>
+        const foamData = { plain: null, one: null, two: null };
+
+        function checkAnswer(id, keywords) {
+            const val = document.getElementById(id).value.toLowerCase();
+            const markId = "mark-" + id;
+            const fbId = "fb-" + id;
+            const isCorrect = keywords.some(kw => val.includes(kw));
+            document.getElementById(markId).innerHTML = isCorrect ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+            document.getElementById(fbId).style.display = 'block';
+        }
+
+        function checkRaincoat() {
+            const type = document.getElementById('q-rain-type').value === 'layered';
+            const fb = document.getElementById('fb-rain');
+            fb.style.display = 'block';
+        }
+
+        function toggleSteel(show) {
+            const rods = document.getElementById('steel-rods');
+            const status = document.getElementById('concrete-status');
+            if(show) {
+                rods.style.opacity = "1";
+                status.innerText = "Reinforced! Now resists tension (stretching).";
+                status.style.color = "#2563eb";
+            } else {
+                rods.style.opacity = "0";
+                status.innerText = "Normal concrete breaks easily when stretched.";
+                status.style.color = "#64748b";
+            }
+        }
+
+        function checkLogic() {
+            const q1 = document.getElementById('c-q1').value === 'exp';
+            const q2 = document.getElementById('c-q2').value === 'air';
+            const fb = document.getElementById('logic-fb');
+            if(q1 && q2) {
+                fb.innerText = "✓ Knowledge verified!";
+                fb.style.color = "#0d9488";
+            } else {
+                fb.innerText = "✗ Check your facts!";
+                fb.style.color = "#ef4444";
+            }
+        }
+
+        function testFoam(type) {
+            const block = document.getElementById('block-visual');
+            const top = document.getElementById('layer-top');
+            const bottom = document.getElementById('layer-bottom');
+            const label = document.getElementById('label-visual');
+            
+            block.classList.remove('animate-stress');
+            top.style.opacity = "0";
+            bottom.style.opacity = "0";
+            
+            let deflection = 0;
+            if (type === 'plain') {
+                deflection = 25;
+                label.innerText = "PLAIN FOAM";
+            } else if (type === 'one') {
+                deflection = 12;
+                label.innerText = "1-SIDE REINFORCED";
+                top.style.opacity = "1";
+            } else {
+                deflection = 4;
+                label.innerText = "2-SIDE REINFORCED";
+                top.style.opacity = "1";
+                bottom.style.opacity = "1";
+            }
+
+            setTimeout(() => {
+                block.classList.add('animate-stress');
+                foamData[type] = deflection;
+                updateFoamUI();
+            }, 50);
+        }
+
+        function updateFoamUI() {
+            // Table
+            if(foamData.plain) document.getElementById('res-plain').innerText = foamData.plain + "mm";
+            if(foamData.one) document.getElementById('res-one').innerText = foamData.one + "mm";
+            if(foamData.two) document.getElementById('res-two').innerText = foamData.two + "mm";
+
+            // Graph
+            const path = document.getElementById('foam-path');
+            let d = "";
+            const points = [];
+            
+            if(foamData.plain !== null) points.push({x: 0, y: 100 - (foamData.plain * 3)});
+            if(foamData.one !== null) points.push({x: 50, y: 100 - (foamData.one * 3)});
+            if(foamData.two !== null) points.push({x: 100, y: 100 - (foamData.two * 3)});
+
+            points.forEach((p, i) => {
+                d += (i === 0 ? "M " : " L ") + p.x + " " + p.y;
+            });
+            path.setAttribute('d', d);
+        }
+
+        function checkInv() {
+            document.getElementById('inv-fb').style.display = 'block';
+        }
+
+        function submitDesign() {
+            document.getElementById('design-fb').classList.remove('hidden');
+        }
+
+        function checkPlenary() {
+            const ans = { p1: 't', p2: 'f', p3: 't', p4: 'f', p5: 't' };
+            let score = 0;
+            for(let i=1; i<=5; i++) {
+                if(document.getElementById('p'+i).value === ans['p'+i]) score++;
+            }
+            document.getElementById('plenary-result').innerText = `Your Score: ${score}/5`;
+        }
+    </script>
+</body>
+</html>
